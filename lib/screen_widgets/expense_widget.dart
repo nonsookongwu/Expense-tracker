@@ -7,6 +7,8 @@ import '../models/expense.dart';
 class ExpenseWidget extends StatefulWidget {
   const ExpenseWidget({super.key});
 
+  // final void function ({required title, required amount, required date, required category });
+
   @override
   State<ExpenseWidget> createState() {
     return _ExpenseWidgetState();
@@ -16,14 +18,12 @@ class ExpenseWidget extends StatefulWidget {
 class _ExpenseWidgetState extends State<ExpenseWidget> {
   final List<Expense> dummyData = [
     Expense(
-      id: 1,
       title: 'Flutter Course',
       amount: 19.99,
       date: DateTime.now(),
       category: Category.work,
     ),
     Expense(
-      id: 2,
       title: 'Cinema',
       amount: 15.69,
       date: DateTime.now(),
@@ -31,27 +31,72 @@ class _ExpenseWidgetState extends State<ExpenseWidget> {
     ),
   ];
 
+  void createExpense(Expense expense) {
+    setState(() {
+      dummyData.add(expense);
+    });
+    // Navigator.pop(context);
+  }
+
+  void _deleteExpense(Expense expense) {
+    final currentIndex = dummyData.indexOf(expense);
+    setState(() {
+      dummyData.remove(expense);
+    });
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text("${expense.title} expense Deleted"),
+        duration: Duration(seconds: 5),
+        behavior: SnackBarBehavior.floating,
+        action: SnackBarAction(
+          label: "Undo",
+          onPressed: () {
+            setState(() {
+              dummyData.insert(currentIndex, expense);
+            });
+          },
+        ),
+      ),
+    );
+  }
+
   void _handleShowModal() {
     showModalBottomSheet(
+      isScrollControlled: true,
       context: context,
-      builder: (ctx) => NewExpense(),
+      builder: (ctx) => NewExpense(submitForm: createExpense),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    // print("context is $context");
+    Widget mainContent = Center(child: Text("No Expenses yet"));
+
+    if (dummyData.isNotEmpty) {
+      mainContent = ExpenseList(
+        expenses: dummyData,
+        onDismissExpense: _deleteExpense,
+      );
+    }
+
     return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.onPrimary,
       appBar: AppBar(
         title: Text("Expense Tracker"),
-        actions: [IconButton(onPressed: _handleShowModal, icon: Icon(Icons.add))],
+        actions: [
+          IconButton(onPressed: _handleShowModal, icon: Icon(Icons.add)),
+        ],
       ),
-      body: Center(
-        child: Column(
-          children: [
-            Text("charts"),
-            Expanded(child: ExpenseList(expenses: dummyData)),
-          ],
+      body: Container(
+        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        child: Center(
+          child: Column(
+            children: [
+              Text("charts"),
+              Expanded(child: mainContent),
+            ],
+          ),
         ),
       ),
     );

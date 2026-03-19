@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:uuid/uuid.dart';
 
 final formatter = DateFormat.yMd();
+final currencyFormatter = NumberFormat.currency(symbol: "₦");
+const uuid = Uuid();
 
 enum Category { food, liesure, travel, subscription, work }
 
@@ -18,11 +21,10 @@ class Expense {
     required this.amount,
     required this.date,
     required this.title,
-    required this.id,
     required this.category,
-  });
+  }) : id = uuid.v4();
 
-  final int id;
+  final String id;
   final String title;
   final double amount;
   final DateTime date;
