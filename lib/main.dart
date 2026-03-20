@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+// import 'package:flutter/services.dart';
 
 import 'screen_widgets/expense_widget.dart';
 
@@ -16,6 +17,10 @@ void main() {
     MaterialApp(
       darkTheme: ThemeData().copyWith(
         colorScheme: kDarkColorScheme,
+        appBarTheme: AppBarTheme().copyWith(
+          backgroundColor: kDarkColorScheme.onPrimaryContainer,
+          foregroundColor: kDarkColorScheme.primaryContainer,
+        ),
         cardTheme: CardThemeData().copyWith(
           color: kDarkColorScheme.secondaryContainer,
         ),
@@ -44,7 +49,7 @@ void main() {
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             backgroundColor: kDarkColorScheme.primaryContainer,
-            foregroundColor: kDarkColorScheme.onPrimaryContainer
+            foregroundColor: kDarkColorScheme.onPrimaryContainer,
           ),
         ),
       ),
@@ -89,6 +94,94 @@ void main() {
       home: ExpenseWidget(),
     ),
   );
+
+  //landscape mode
+  // WidgetsFlutterBinding.ensureInitialized();
+  // SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]).then((
+  //   fn,
+  // ) {
+  //   runApp(
+  //     MaterialApp(
+  //       darkTheme: ThemeData().copyWith(
+  //         colorScheme: kDarkColorScheme,
+  //         appBarTheme: AppBarTheme().copyWith(
+  //           backgroundColor: kDarkColorScheme.onPrimaryContainer,
+  //           foregroundColor: kDarkColorScheme.primaryContainer,
+  //         ),
+  //         cardTheme: CardThemeData().copyWith(
+  //           color: kDarkColorScheme.secondaryContainer,
+  //         ),
+  //         textTheme: TextTheme().copyWith(
+  //           titleLarge: TextStyle(
+  //             fontWeight: FontWeight.bold,
+  //             color: kDarkColorScheme.onSecondaryContainer,
+  //             fontSize: 18,
+  //           ),
+  //           titleMedium: TextStyle(
+  //             fontWeight: FontWeight.bold,
+  //             color: kDarkColorScheme.onPrimaryContainer,
+  //             fontSize: 16,
+  //           ),
+  //           bodyLarge: TextStyle(
+  //             fontWeight: FontWeight.normal,
+  //             color: kDarkColorScheme.onPrimaryContainer,
+  //             fontSize: 14,
+  //           ),
+  //           bodyMedium: TextStyle(
+  //             fontWeight: FontWeight.normal,
+  //             color: kDarkColorScheme.onPrimaryContainer,
+  //             fontSize: 12,
+  //           ),
+  //         ),
+  //         elevatedButtonTheme: ElevatedButtonThemeData(
+  //           style: ElevatedButton.styleFrom(
+  //             backgroundColor: kDarkColorScheme.primaryContainer,
+  //             foregroundColor: kDarkColorScheme.onPrimaryContainer,
+  //           ),
+  //         ),
+  //       ),
+  //       theme: ThemeData().copyWith(
+  //         colorScheme: kColorScheme,
+  //         appBarTheme: AppBarTheme().copyWith(
+  //           backgroundColor: kColorScheme.onPrimaryContainer,
+  //           foregroundColor: kColorScheme.primaryContainer,
+  //         ),
+  //         cardTheme: CardThemeData().copyWith(
+  //           color: kColorScheme.secondaryContainer,
+  //         ),
+  //         elevatedButtonTheme: ElevatedButtonThemeData(
+  //           style: ElevatedButton.styleFrom(
+  //             backgroundColor: kColorScheme.primaryContainer,
+  //           ),
+  //         ),
+  //         textTheme: TextTheme().copyWith(
+  //           titleLarge: TextStyle(
+  //             fontWeight: FontWeight.bold,
+  //             color: kColorScheme.onSecondaryContainer,
+  //             fontSize: 18,
+  //           ),
+  //           titleMedium: TextStyle(
+  //             fontWeight: FontWeight.bold,
+  //             color: kColorScheme.onPrimaryContainer,
+  //             fontSize: 16,
+  //           ),
+  //           bodyLarge: TextStyle(
+  //             fontWeight: FontWeight.normal,
+  //             color: kColorScheme.onPrimaryContainer,
+  //             fontSize: 14,
+  //           ),
+  //           bodyMedium: TextStyle(
+  //             fontWeight: FontWeight.normal,
+  //             color: kColorScheme.onPrimaryContainer,
+  //             fontSize: 12,
+  //           ),
+  //         ),
+  //       ),
+  //       // themeMode: ThemeMode.dark,
+  //       home: ExpenseWidget(),
+  //     ),
+  //   );
+  // });
 }
 
 //on****Container => a darker version of the color

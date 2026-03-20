@@ -1,3 +1,4 @@
+import 'package:expense_tracker/widgets/chart/chart.dart';
 import 'package:expense_tracker/widgets/expense_list.dart';
 import 'package:expense_tracker/widgets/new_expense.dart';
 import 'package:flutter/material.dart';
@@ -63,6 +64,7 @@ class _ExpenseWidgetState extends State<ExpenseWidget> {
 
   void _handleShowModal() {
     showModalBottomSheet(
+      useSafeArea: true,
       isScrollControlled: true,
       context: context,
       builder: (ctx) => NewExpense(submitForm: createExpense),
@@ -80,6 +82,9 @@ class _ExpenseWidgetState extends State<ExpenseWidget> {
       );
     }
 
+    final width = MediaQuery.of(context).size.width;
+   
+
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.onPrimary,
       appBar: AppBar(
@@ -89,14 +94,19 @@ class _ExpenseWidgetState extends State<ExpenseWidget> {
         ],
       ),
       body: Container(
-        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
         child: Center(
-          child: Column(
+          child: width < 600 ? Column(
             children: [
-              Text("charts"),
+               Chart(expenses: dummyData),
               Expanded(child: mainContent),
             ],
-          ),
+          ) : Row(
+                  children: [
+                    Expanded(child: Chart(expenses: dummyData)),
+                    Expanded(child: mainContent),
+                  ],
+                ),
         ),
       ),
     );
